@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Estarei na Feira + Contagem — Story (Editável)</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700;1,900&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #f0f0f0;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    min-height: 100vh; font-family: 'Inter', sans-serif;
+    gap: 1rem; padding: 2rem;
+  }
+  .hint { font-size: 13px; color: #888; text-align: center; max-width: 520px; line-height: 1.6; }
+  .editor-bar {
+    display: flex; gap: 1rem; align-items: center; flex-wrap: wrap;
+    background: #fff; padding: 0.75rem 1.5rem; border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08); justify-content: center;
+  }
+  .editor-bar label { font-size: 13px; font-weight: 600; color: #444; }
+  .editor-bar input {
+    border: 1.5px solid #ddd; border-radius: 8px;
+    padding: 0.5rem 0.75rem; font-size: 14px; width: 220px;
+  }
+  .editor-bar input:focus { outline: none; border-color: #1A7491; }
+  .update-btn {
+    background: #E8654A; color: #fff; border: none;
+    padding: 0.5rem 1.25rem; border-radius: 8px;
+    font-size: 13px; font-weight: 700; cursor: pointer;
+  }
+  /* ART */
+  .art {
+    width: 608px; height: 1080px;
+    position: relative; background: #0A3D4E;
+    overflow: hidden;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: space-between;
+    padding: 60px 50px 50px;
+  }
+  .bg-wave {
+    position: absolute;
+    bottom: 0; left: 0; right: 0; height: 40%;
+    background: #0F5068;
+    clip-path: ellipse(130% 60% at 50% 100%);
+  }
+  .sand { position: absolute; bottom: 0; left: 0; right: 0; height: 10%; background: #D4A853; }
+  .sun { position: absolute; top: 30px; right: 40px; width: 90px; height: 90px; border-radius: 50%; background: #F5C842; }
+  .sun-ring { position: absolute; top: 14px; right: 24px; width: 122px; height: 122px; border-radius: 50%; border: 4px dashed #F5C842; opacity: 0.3; }
+  .top-section { position: relative; z-index: 2; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+  .eyebrow { font-size: 14px; font-weight: 700; letter-spacing: 0.22em; color: #F5C842; text-transform: uppercase; }
+  .big-text { font-family: 'Playfair Display', serif; font-size: 76px; font-weight: 900; color: #fff; line-height: 1.0; }
+  .big-text em { font-style: italic; color: #F5C842; }
+  .divider { width: 60px; height: 3px; background: #4ECDC4; border-radius: 2px; }
+  /* Name card */
+  .name-card {
+    background: rgba(255,255,255,0.1);
+    border: 2px solid #4ECDC4;
+    border-radius: 16px;
+    padding: 18px 30px;
+    text-align: center;
+    width: 100%;
+    position: relative; z-index: 2;
+  }
+  .name-label { font-size: 11px; font-weight: 700; letter-spacing: 0.18em; color: #4ECDC4; text-transform: uppercase; margin-bottom: 6px; }
+  .name-text { font-size: 30px; font-weight: 800; color: #fff; letter-spacing: 0.04em; text-transform: uppercase; }
+  /* Countdown mini */
+  .countdown-section { position: relative; z-index: 2; text-align: center; width: 100%; }
+  .cd-label { font-size: 12px; font-weight: 700; letter-spacing: 0.15em; color: #a8dce8; text-transform: uppercase; margin-bottom: 14px; }
+  .cd-row { display: flex; gap: 10px; align-items: flex-start; justify-content: center; }
+  .cd-block { display: flex; flex-direction: column; align-items: center; gap: 5px; }
+  .cd-box {
+    background: #1A7491; border: 2px solid #4ECDC4;
+    border-radius: 10px; width: 100px; height: 100px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .cd-num { font-family: 'Playfair Display', serif; font-size: 52px; font-weight: 900; color: #fff; line-height: 1; }
+  .cd-unit { font-size: 11px; font-weight: 700; color: #F5C842; letter-spacing: 0.12em; text-transform: uppercase; }
+  .cd-sep { font-size: 40px; font-weight: 900; color: #4ECDC4; margin-top: 14px; opacity: 0.7; font-family: 'Playfair Display', serif; }
+  /* Bottom */
+  .bottom-section { position: relative; z-index: 2; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+  .pill { background: #E8654A; color: #fff; font-size: 15px; font-weight: 800; padding: 9px 28px; border-radius: 100px; letter-spacing: 0.1em; text-transform: uppercase; }
+  .loc { font-size: 13px; font-weight: 600; color: #a8dce8; }
+  .print-btn { background: #0A3D4E; color: #fff; border: none; padding: 0.75rem 2rem; border-radius: 8px; font-size: 14px; font-weight: 700; cursor: pointer; }
+  @media print {
+    body { background: white; padding: 0; }
+    .hint, .editor-bar, .print-btn { display: none; }
+  }
+</style>
+</head>
+<body>
+<p class="hint">✏️ Digite o nome do seu negócio e veja a contagem regressiva ao vivo até o próximo sábado!</p>
+<div class="editor-bar">
+  <label>Nome / Marca:</label>
+  <input type="text" id="nome-input" placeholder="Ex: Artesanato da Lu" maxlength="28">
+  <button class="update-btn" onclick="aplicarNome()">✓ Aplicar</button>
+</div>
+<div class="art">
+  <div class="bg-wave"></div>
+  <div class="sand"></div>
+  <div class="sun"></div>
+  <div class="sun-ring"></div>
+  <div class="top-section">
+    <p class="eyebrow">Próximo sábado</p>
+    <h1 class="big-text"><em>Estarei</em><br>na Feira!</h1>
+    <div class="divider"></div>
+  </div>
+  <div class="name-card">
+    <p class="name-label">Quem estará lá</p>
+    <p class="name-text" id="nome-display">SEU NOME / MARCA</p>
+  </div>
+  <div class="countdown-section">
+    <p class="cd-label">Faltam para o sábado...</p>
+    <div class="cd-row">
+      <div class="cd-block">
+        <div class="cd-box"><span class="cd-num" id="cd-dias">0</span></div>
+        <span class="cd-unit">Dias</span>
+      </div>
+      <div class="cd-sep">:</div>
+      <div class="cd-block">
+        <div class="cd-box"><span class="cd-num" id="cd-horas">00</span></div>
+        <span class="cd-unit">Horas</span>
+      </div>
+      <div class="cd-sep">:</div>
+      <div class="cd-block">
+        <div class="cd-box"><span class="cd-num" id="cd-min">00</span></div>
+        <span class="cd-unit">Min</span>
+      </div>
+    </div>
+  </div>
+  <div class="bottom-section">
+    <span class="pill">Feira Linear dos Ingleses</span>
+    <p class="loc">Praia dos Ingleses · Florianópolis · Todo sábado</p>
+  </div>
+</div>
+<button class="print-btn" onclick="window.print()">🖨️ Imprimir / Salvar como PDF</button>
+<script>
+function getProximoSabado() {
+  var agora = new Date();
+  var dia = agora.getDay();
+  var falta = (6 - dia + 7) % 7;
+  if (falta === 0 && agora.getHours() >= 20) falta = 7;
+  var alvo = new Date(agora);
+  alvo.setDate(agora.getDate() + falta);
+  alvo.setHours(8, 0, 0, 0);
+  return alvo;
+}
+function tick() {
+  var diff = getProximoSabado() - new Date();
+  if (diff <= 0) { document.getElementById('cd-dias').textContent='0'; document.getElementById('cd-horas').textContent='00'; document.getElementById('cd-min').textContent='00'; return; }
+  document.getElementById('cd-dias').textContent = Math.floor(diff/(1000*60*60*24));
+  document.getElementById('cd-horas').textContent = String(Math.floor((diff%(1000*60*60*24))/(1000*60*60))).padStart(2,'0');
+  document.getElementById('cd-min').textContent = String(Math.floor((diff%(1000*60*60))/(1000*60))).padStart(2,'0');
+}
+function aplicarNome() {
+  var v = document.getElementById('nome-input').value.trim();
+  if (v) document.getElementById('nome-display').textContent = v.toUpperCase();
+}
+document.getElementById('nome-input').addEventListener('keydown', function(e){ if(e.key==='Enter') aplicarNome(); });
+tick(); setInterval(tick, 60000);
+</script>
+</body>
+</html>
